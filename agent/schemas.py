@@ -11,7 +11,8 @@ class Claim(BaseModel):
     method: str
     metric: str
     value: float
-    tolerance: float
+    tolerance: float = 0.0
+    evidence: str = ""
     notes: str = ""
 
 
