@@ -1,0 +1,38 @@
+# the benchmark set: each entry is one paper, its public dataset, and the
+# single claim we test. claim values verified by hand against the pdfs.
+papers:
+  - id: wine-red
+    title: Modeling wine preferences by data mining from physicochemical properties
+    authors: Cortez, Cerdeira, Almeida, Matos, Reis (2009)
+    pdf_url: https://repositorium.sdum.uminho.pt/server/api/core/bitstreams/f3dd2aa2-9eda-4eba-b50e-6306a0bd0c66/content
+    datasets:
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv
+        file: winequality-red.csv
+    claim:
+      method: SVM regression, gaussian kernel
+      metric: MAD
+      value: 0.46
+      tolerance: 0.05
+      protocol: >
+        20 runs of 5-fold cross-validation on the red wine data (1599 rows),
+        MAD averaged over test folds. paper Table 2, starred best result.
+
+  - id: bank-marketing
+    title: A data-driven approach to predict the success of bank telemarketing
+    authors: Moro, Cortez, Rita (2014)
+    pdf_url: https://repositorium.sdum.uminho.pt/server/api/core/bitstreams/3c89930d-0491-4d26-add2-4e4b091e9f14/content
+    datasets:
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/00222/bank-additional.zip
+        file: bank-additional-full.csv
+        zip_member: bank-additional/bank-additional-full.csv
+    claim:
+      method: neural network classifier, best of LR/DT/SVM/NN
+      metric: AUC
+      value: 0.794
+      tolerance: 0.03
+      protocol: >
+        paper Table 5: rolling-window evaluation on post-July-2012 contacts.
+        the public dataset ends nov 2010, so we approximate with a temporal
+        holdout (last 20% of rows, data is date-ordered) and exclude the
+        current-call duration column, as the paper itself prescribes for
+        realistic pre-call prediction.
