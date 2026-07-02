@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# node
+node_modules/
+.next/
+
+# fetched papers/datasets and run outputs stay local
+data/
+results/
+
+.DS_Store
