@@ -20,3 +20,12 @@ class Verdict(str, Enum):
     REPRODUCED = "reproduced"
     NOT_REPRODUCED = "not_reproduced"
     ERROR = "error"
+
+
+class RunResult(BaseModel):
+    """What came back from one sandboxed pipeline run."""
+
+    exit_code: int
+    stdout: str = ""
+    stderr: str = ""
+    result: dict | None = None
