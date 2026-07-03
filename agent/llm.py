@@ -23,7 +23,7 @@ def complete(prompt, system="", max_tokens=4096, retries=3):
                 system=system,
                 messages=[{"role": "user", "content": prompt}],
             )
-            return msg.content[0].text
+            return "".join(b.text for b in msg.content if b.type == "text")
         except (anthropic.APIStatusError, anthropic.APIConnectionError):
             if attempt == retries - 1:
                 raise
