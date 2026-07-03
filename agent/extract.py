@@ -16,11 +16,14 @@ PROMPT = """Below is the full text of a paper.
 </paper>
 
 Find the paper's headline result for the dataset "{dataset}": the value of
-the primary metric for the model the authors select as best. The primary
-metric is the one the authors emphasize for model comparison — the number
-they highlight in the main results table or would quote in the abstract.
-Do not pick a secondary metric or an easier-looking variant of it, even if
-its value looks more impressive.
+the primary metric for the model the authors select as best. Decide in this
+order:
+1. if the authors quote a specific number for this dataset in the abstract
+   or conclusions, that number is the headline — prefer it over table-only
+   values.
+2. otherwise take the primary comparison metric from the main results table
+   (usually the one marked best or statistically significant).
+Never pick a metric variant just because its value looks more impressive.
 
 Reply with one JSON object and nothing else:
 {{"dataset": "name as the paper calls it",
