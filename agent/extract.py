@@ -15,8 +15,12 @@ PROMPT = """Below is the full text of a paper.
 {text}
 </paper>
 
-Find the paper's headline result for the dataset "{dataset}": the single
-best number the authors claim for their chosen model on that data.
+Find the paper's headline result for the dataset "{dataset}": the value of
+the primary metric for the model the authors select as best. The primary
+metric is the one the authors emphasize for model comparison — the number
+they highlight in the main results table or would quote in the abstract.
+Do not pick a secondary metric or an easier-looking variant of it, even if
+its value looks more impressive.
 
 Reply with one JSON object and nothing else:
 {{"dataset": "name as the paper calls it",
