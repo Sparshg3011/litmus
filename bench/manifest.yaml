@@ -11,12 +11,14 @@ papers:
         sha256: 4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e
     claim:
       method: SVM regression, gaussian kernel
-      metric: MAD
-      value: 0.46
-      tolerance: 0.05
+      metric: accuracy within tolerance T=0.5 (%)
+      value: 62.4
+      tolerance: 3.0
       protocol: >
-        20 runs of 5-fold cross-validation on the red wine data (1599 rows),
-        MAD averaged over test folds. paper Table 2, starred best result.
+        20 runs of 5-fold cross-validation on the red wine data (1599 rows).
+        regression predictions count as correct when within 0.5 of the true
+        grade. the number the authors quote in their conclusions ("the overall
+        accuracies are 62.4% (red)"), Table 2 row accuracy T=0.50.
 
   - id: bank-marketing
     title: A data-driven approach to predict the success of bank telemarketing
