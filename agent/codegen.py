@@ -46,19 +46,20 @@ def dataset_preview(path, lines: int = 5) -> str:
         return "".join(islice(f, lines))
 
 
-def generate_pipeline(paper_id: str, feedback: str = "") -> str:
+def generate_pipeline(paper_id: str, claim, feedback: str = "") -> str:
+    # claim is what the agent extracted; the manifest only contributes the
+    # curated protocol notes (dataset quirks, what counts as a fair setup)
     paper = bench.load_papers()[paper_id]
-    claim = paper["claim"]
     ds = paper["datasets"][0]
     text = pdf_to_text(config.DATA_DIR / paper_id / "paper.pdf")
     fb = f"\n\nFeedback from the previous attempt:\n{feedback}" if feedback else ""
     prompt = PROMPT.format(
         text=text,
         dataset=ds["file"],
-        method=claim["method"],
-        metric=claim["metric"],
-        value=claim["value"],
-        protocol=claim["protocol"],
+        method=claim.method,
+        metric=claim.metric,
+        value=claim.value,
+        protocol=paper["claim"]["protocol"],
         preview=dataset_preview(config.DATA_DIR / paper_id / ds["file"]),
         feedback=fb,
     )
@@ -66,4 +67,15 @@ def generate_pipeline(paper_id: str, feedback: str = "") -> str:
 
 
 if __name__ == "__main__":
-    print(generate_pipeline(sys.argv[1]))
+    from agent.schemas import Claim
+
+    paper = bench.load_papers()[sys.argv[1]]
+    c = paper["claim"]
+    claim = Claim(
+        paper_id=sys.argv[1],
+        dataset=paper["datasets"][0]["file"],
+        method=c["method"],
+        metric=c["metric"],
+        value=c["value"],
+    )
+    print(generate_pipeline(sys.argv[1], claim))
