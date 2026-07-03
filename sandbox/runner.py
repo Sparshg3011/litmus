@@ -47,4 +47,5 @@ def run_pipeline(script: str, data_files: list, timeout: int = 900) -> RunResult
         stdout=proc.stdout[-TAIL:],
         stderr=proc.stderr[-TAIL:],
         result=result,
+        run_dir=str(work),
     )

@@ -29,3 +29,25 @@ class RunResult(BaseModel):
     stdout: str = ""
     stderr: str = ""
     result: dict | None = None
+    run_dir: str = ""
+
+
+class Attempt(BaseModel):
+    n: int
+    exit_code: int
+    recovered: float | None = None
+    verdict: Verdict
+    run_dir: str = ""
+
+
+class RunRecord(BaseModel):
+    """One full reproduction: extraction, every attempt, final verdict."""
+
+    paper_id: str
+    extracted: Claim
+    target_value: float
+    tolerance: float
+    attempts: list[Attempt] = []
+    verdict: Verdict
+    started: str
+    seconds: float
