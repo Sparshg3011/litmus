@@ -37,6 +37,6 @@ verdict logged
 - [x] claim extraction from pdfs
 - [x] pipeline code generation
 - [x] docker sandbox runner
-- [ ] verify + repair loop
+- [x] verify + repair loop
 - [ ] benchmark set (8-12 papers)
 - [ ] web ui
