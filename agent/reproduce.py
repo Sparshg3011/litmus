@@ -37,12 +37,21 @@ def reproduce(paper_id: str) -> RunRecord:
     claim = extract_claim(paper_id)
     print(f"extracted: {claim.metric} = {claim.value} ({claim.method})")
 
+    # the loop chases the claim the agent extracted; the official verdict at
+    # the end is always against the curated manifest value. if extraction
+    # picked a different target, comparing attempts to the manifest would
+    # poison the feedback with an apples-to-oranges delta.
+    match = abs(claim.value - truth["value"]) <= truth["tolerance"]
+    loop_tol = truth["tolerance"] if match else max(0.05 * abs(claim.value), 1e-9)
+    if not match:
+        print(f"warning: extracted target {claim.value} disagrees with manifest {truth['value']}")
+
     attempts, feedback = [], ""
-    verdict = Verdict.ERROR
+    run = None
     for n in range(1, config.MAX_ATTEMPTS + 1):
         code = generate_pipeline(paper_id, claim, feedback)
         run = run_pipeline(code, data)
-        verdict = check(run, truth["value"], truth["tolerance"])
+        verdict = check(run, claim.value, loop_tol)
         got = (run.result or {}).get("value")
         recovered = float(got) if isinstance(got, (int, float)) else None
         attempts.append(
@@ -52,15 +61,18 @@ def reproduce(paper_id: str) -> RunRecord:
         print(f"attempt {n}: exit {run.exit_code}, recovered {recovered}, {verdict.value}")
         if verdict == Verdict.REPRODUCED:
             break
-        feedback = build_feedback(code, run, verdict, truth["value"], truth["tolerance"])
+        feedback = build_feedback(code, run, verdict, claim.value, loop_tol)
+
+    official = check(run, truth["value"], truth["tolerance"])
 
     record = RunRecord(
         paper_id=paper_id,
         extracted=claim,
+        extraction_match=match,
         target_value=truth["value"],
         tolerance=truth["tolerance"],
         attempts=attempts,
-        verdict=verdict,
+        verdict=official,
         started=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         seconds=round(time.time() - t0, 1),
     )

@@ -45,6 +45,7 @@ class RunRecord(BaseModel):
 
     paper_id: str
     extracted: Claim
+    extraction_match: bool
     target_value: float
     tolerance: float
     attempts: list[Attempt] = []
