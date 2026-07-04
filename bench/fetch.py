@@ -19,7 +19,10 @@ def fetch_paper(paper):
     pdf = out / "paper.pdf"
     if not pdf.exists():
         pdf.write_bytes(requests.get(paper["pdf_url"], timeout=60).content)
-    print(f"{paper['id']}: paper.pdf sha256={sha256(pdf.read_bytes())[:12]}")
+    digest = sha256(pdf.read_bytes())
+    if paper.get("pdf_sha256") and paper["pdf_sha256"] != digest:
+        raise SystemExit(f"checksum mismatch: {pdf}")
+    print(f"{paper['id']}: paper.pdf sha256={digest[:12]}")
 
     for ds in paper["datasets"]:
         target = out / ds["file"]
