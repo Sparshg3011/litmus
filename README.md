@@ -53,5 +53,5 @@ verdict logged
 - [x] pipeline code generation
 - [x] docker sandbox runner
 - [x] verify + repair loop
-- [ ] benchmark set (8-12 papers)
-- [ ] web ui
+- [x] benchmark set (5 papers so far, growing to 8+)
+- [x] web ui
