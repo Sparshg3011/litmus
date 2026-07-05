@@ -35,6 +35,9 @@ def run_pipeline(script: str, data_files: list, timeout: int = 900) -> RunResult
         subprocess.run(["docker", "kill", name], capture_output=True)
         return RunResult(exit_code=-1, stderr=f"timed out after {timeout}s")
 
+    (work / "stdout.txt").write_text(proc.stdout)
+    (work / "stderr.txt").write_text(proc.stderr)
+
     result = None
     out_file = work / "result.json"
     if out_file.exists():
