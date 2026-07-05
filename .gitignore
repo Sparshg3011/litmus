@@ -9,7 +9,10 @@ node_modules/
 .next/
 
 # fetched papers/datasets and run outputs stay local
-data/
-results/
+/data/
+/results/
 
 .DS_Store
+
+# claude code local config
+.claude/
