@@ -1,0 +1,104 @@
+import json
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
+
+import bench
+from agent import config
+from api.manager import manager
+
+app = FastAPI(title="paper-reproduction-agent")
+
+
+def latest_verdicts():
+    latest = {}
+    rec_dir = config.RESULTS_DIR / "records"
+    if rec_dir.exists():
+        for f in sorted(rec_dir.glob("*.json")):
+            data = json.loads(f.read_text())
+            latest[data["paper_id"]] = {
+                "verdict": data["verdict"],
+                "started": data["started"],
+                "record": f.stem,
+            }
+    return latest
+
+
+@app.get("/api/papers")
+def papers():
+    latest = latest_verdicts()
+    return [
+        {
+            "id": pid,
+            "title": p["title"],
+            "authors": p["authors"],
+            "claim": p["claim"],
+            "latest": latest.get(pid),
+        }
+        for pid, p in bench.load_papers().items()
+    ]
+
+
+@app.get("/api/summary")
+def summary():
+    f = config.RESULTS_DIR / "summary.json"
+    if not f.exists():
+        raise HTTPException(404, "no bench run yet")
+    return json.loads(f.read_text())
+
+
+@app.get("/api/runs")
+def runs():
+    rec_dir = config.RESULTS_DIR / "records"
+    if not rec_dir.exists():
+        return []
+    out = []
+    for f in sorted(rec_dir.glob("*.json"), reverse=True):
+        out.append({**json.loads(f.read_text()), "record": f.stem})
+    return out
+
+
+@app.get("/api/runs/{record}/attempts/{n}")
+def attempt_detail(record: str, n: int):
+    f = config.RESULTS_DIR / "records" / f"{record}.json"
+    if not f.exists():
+        raise HTTPException(404, "no such record")
+    data = json.loads(f.read_text())
+    match = [a for a in data["attempts"] if a["n"] == n]
+    if not match:
+        raise HTTPException(404, "no such attempt")
+    run_dir = Path(match[0]["run_dir"])
+    if not run_dir.is_relative_to(config.RESULTS_DIR):
+        raise HTTPException(400, "bad run dir")
+
+    def read(name):
+        p = run_dir / name
+        return p.read_text() if p.exists() else ""
+
+    return {
+        "code": read("pipeline.py"),
+        "stdout": read("stdout.txt"),
+        "stderr": read("stderr.txt"),
+        "result": read("result.json"),
+    }
+
+
+@app.post("/api/reproduce/{paper_id}")
+def start_run(paper_id: str):
+    if paper_id not in bench.load_papers():
+        raise HTTPException(404, "unknown paper")
+    return {"run_id": manager.start(paper_id)}
+
+
+@app.get("/api/stream/{run_id}")
+def stream(run_id: str):
+    if run_id not in manager.runs:
+        raise HTTPException(404, "unknown run")
+
+    def gen():
+        for event in manager.stream(run_id):
+            yield f"data: {json.dumps(event)}\n\n"
+        yield 'data: {"stage": "done"}\n\n'
+
+    return StreamingResponse(gen(), media_type="text/event-stream")
