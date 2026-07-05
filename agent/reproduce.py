@@ -28,14 +28,20 @@ def build_feedback(code, run, verdict, target, tolerance):
     return f"Your previous script:\n```python\n{code}\n```\n\nWhat happened: {what}\nReturn the full corrected script."
 
 
-def reproduce(paper_id: str) -> RunRecord:
+def reproduce(paper_id: str, notify=None) -> RunRecord:
+    def emit(event):
+        if notify:
+            notify(event)
+
     paper = bench.load_papers()[paper_id]
     truth = paper["claim"]
     data = [config.DATA_DIR / paper_id / d["file"] for d in paper["datasets"]]
 
     t0 = time.time()
+    emit({"stage": "extracting"})
     claim = extract_claim(paper_id)
     print(f"extracted: {claim.metric} = {claim.value} ({claim.method})")
+    emit({"stage": "extracted", "claim": claim.model_dump()})
 
     # the loop chases the claim the agent extracted; the official verdict at
     # the end is always against the curated manifest value. if extraction
@@ -49,7 +55,9 @@ def reproduce(paper_id: str) -> RunRecord:
     attempts, feedback = [], ""
     run = None
     for n in range(1, config.MAX_ATTEMPTS + 1):
+        emit({"stage": "generating", "attempt": n})
         code = generate_pipeline(paper_id, claim, feedback)
+        emit({"stage": "running", "attempt": n, "lines": len(code.splitlines())})
         run = run_pipeline(code, data)
         verdict = check(run, claim.value, loop_tol)
         got = (run.result or {}).get("value")
@@ -59,11 +67,16 @@ def reproduce(paper_id: str) -> RunRecord:
                     verdict=verdict, run_dir=run.run_dir)
         )
         print(f"attempt {n}: exit {run.exit_code}, recovered {recovered}, {verdict.value}")
+        emit({"stage": "attempt_done", "attempt": n, "exit_code": run.exit_code,
+              "recovered": recovered, "verdict": verdict.value,
+              "stdout_tail": run.stdout[-600:], "stderr_tail": run.stderr[-600:]})
         if verdict == Verdict.REPRODUCED:
             break
         feedback = build_feedback(code, run, verdict, claim.value, loop_tol)
 
     official = check(run, truth["value"], truth["tolerance"])
+    emit({"stage": "verdict", "verdict": official.value,
+          "claimed": truth["value"], "tolerance": truth["tolerance"]})
 
     record = RunRecord(
         paper_id=paper_id,
