@@ -61,9 +61,9 @@ def runs():
     if not rec_dir.exists():
         return []
     out = []
-    for f in sorted(rec_dir.glob("*.json"), reverse=True):
+    for f in rec_dir.glob("*.json"):
         out.append({**json.loads(f.read_text()), "record": f.stem})
-    return out
+    return sorted(out, key=lambda r: r["started"], reverse=True)
 
 
 @app.get("/api/runs/{record}/attempts/{n}")
