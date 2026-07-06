@@ -78,6 +78,47 @@ papers:
         abstract quotes "up to 98% accuracy on the testing set" for the best
         multilayer network; try a few hidden-layer sizes and report the best.
 
+  - id: parkinsons
+    title: Exploiting nonlinear recurrence and fractal scaling properties for voice disorder detection
+    authors: Little, McSharry, Roberts, Costello, Moroz (2007)
+    pdf_url: https://arxiv.org/pdf/0707.0086
+    pdf_sha256: 0c5694b36cf526743a1ad8f682a4b34b5ba4aa74991af70fa19c9239b4b0b787
+    datasets:
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/parkinsons/parkinsons.data
+        file: parkinsons.data
+        sha256: a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5
+    claim:
+      method: quadratic discriminant analysis on selected dysphonia measures, bootstrap
+      metric: overall correct classification (%)
+      value: 91.8
+      tolerance: 3.0
+      protocol: >
+        UCI parkinsons set (195 sustained-vowel recordings, status column is the
+        label: 1 = Parkinson's). paper does exhaustive pairwise selection of the
+        nonlinear dysphonia measures + QDA with bootstrap resampling. abstract
+        quotes "overall correct classification performance of 91.8 +/- 2.0%".
+
+  - id: bank-marketing-2011
+    title: Using data mining for bank direct marketing, an application of the CRISP-DM methodology
+    authors: Moro, Laureano, Cortez (2011)
+    pdf_url: https://repositorium.sdum.uminho.pt/server/api/core/bitstreams/8094aa93-2392-46f1-a1c3-d7bd98bc2a83/content
+    pdf_sha256: e69f5353b2d68129f86f6a5361617282bcf4b34e4323b9621fad270757589a32
+    datasets:
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/00222/bank.zip
+        file: bank-full.csv
+        zip_member: bank-full.csv
+        sha256: d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d
+    claim:
+      method: SVM (rminer), best of naive bayes / decision tree / SVM
+      metric: AUC
+      value: 0.938
+      tolerance: 0.03
+      protocol: >
+        bank-full.csv (45211 contacts, the public dataset UCI associates with
+        this paper). unlike the 2014 paper this one keeps call duration as the
+        top feature, so the headline is reproducible on public data. paper Table:
+        best model is SVM at AUC 0.938 over 20 runs.
+
   - id: bank-marketing
     title: A data-driven approach to predict the success of bank telemarketing
     authors: Moro, Cortez, Rita (2014)
