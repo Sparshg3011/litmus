@@ -4,20 +4,25 @@ An agent that reads an ML paper (PDF), extracts the claimed result, writes the
 analysis pipeline itself, runs it in a sandbox, and checks whether the number
 actually reproduces.
 
-**Recovers the reported result on 4/5 benchmark papers within tolerance.**
-Claim extraction matched the hand-curated ground truth on 5/5.
+**Recovers the reported result on 6/7 benchmark papers within tolerance.**
+Claim extraction matched the hand-curated ground truth on 7/7.
 
-| paper | claimed | recovered | attempts | verdict |
-|---|---|---|---|---|
-| wine quality, red (Cortez 2009) | 62.4% acc | 62.6% | 2 | reproduced |
-| wine quality, white (Cortez 2009) | 64.6% acc | 64.1% | 1 | reproduced |
-| forest fires (Cortez 2007) | 12.71 MAD | 12.75 | 1 | reproduced |
-| ionosphere (Sigillito 1989) | 98.0% acc | 96.7% | 2 | reproduced |
-| bank marketing (Moro 2014) | 0.794 AUC | 0.751 | 4 | not reproduced |
+| paper | claimed | recovered | verdict |
+|---|---|---|---|
+| wine quality, red (Cortez 2009) | 62.4% acc | 62.9% | reproduced |
+| wine quality, white (Cortez 2009) | 64.6% acc | 64.1% | reproduced |
+| forest fires (Cortez 2007) | 12.71 MAD | 12.75 | reproduced |
+| ionosphere (Sigillito 1989) | 98.0% acc | 96.7% | reproduced |
+| parkinsons voice (Little 2009) | 91.4% acc | 93.4% | reproduced |
+| bank marketing (Moro 2011) | 0.938 AUC | 0.913 | reproduced |
+| bank marketing (Moro 2014) | 0.794 AUC | 0.751 | not reproduced |
 
-The bank paper's failure is honest: the public dataset ends in 2010 but the
-paper evaluated on 2012-13 contacts with features that were never released.
-A benchmark that can say no is what makes the yes believable.
+The one failure is honest, and the two bank papers show why. The 2011 paper's
+dataset is fully public and reproduces cleanly. The 2014 follow-up reports a
+higher-quality number, but it was measured on 2012-13 contacts using features
+the bank never released — the public data ends in 2010. Same authors, same
+task; one reproduces and one can't, and the agent tells them apart. A benchmark
+that can say no is what makes the yes believable.
 
 Work in progress — building this out over two weeks.
 
