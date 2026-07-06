@@ -47,11 +47,62 @@ reproduction check      <- recovered vs claimed, retry on miss (max 4)
 verdict logged
 ```
 
+Two ideas keep the check honest:
+
+- The generated pipeline chases the claim the agent *extracted* from the pdf,
+  but the final verdict is scored against a value I curated by hand from the
+  paper. Extraction can't grade its own homework.
+- Datasets and pdfs are never committed. A manifest lists their urls and
+  sha256 hashes; a fetch script pulls them and refuses on a mismatch, so a
+  silently-changed download can't corrupt a result.
+
+## Architecture
+
+```
+  web/ (next.js)                 api/ (fastapi)              agent/ + sandbox/
+  ┌──────────────┐   POST/SSE    ┌──────────────┐  spawns   ┌───────────────┐
+  │ bench        │◄─────────────►│ run manager  │──────────►│ extract       │
+  │ run  (live)  │   events      │ + endpoints  │           │ codegen (llm) │
+  │ results      │               └──────┬───────┘           │ docker run    │
+  └──────────────┘                      │ reads             │ verify+repair │
+                                        ▼                    └──────┬────────┘
+                                  results/*.json  ◄─────────────────┘
+                                  (records + summary + run artifacts)
+```
+
+The agent core runs standalone (`python -m bench.run`); the api and web layers
+are a viewer on top of the same `results/` files.
+
+## Quickstart
+
+```bash
+# 1. python side
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env          # add your ANTHROPIC_API_KEY
+docker build -t repro-sandbox sandbox/
+
+# 2. fetch the benchmark papers + datasets (never committed)
+.venv/bin/python -m bench.fetch
+
+# 3a. run the whole benchmark from the cli
+.venv/bin/python -m bench.run
+
+# 3b. or drive it from the web ui
+.venv/bin/python -m uvicorn api.main:app --port 8000   # backend
+npm --prefix web run dev                               # frontend on :3000
+```
+
+## Stack
+
+Python agent core · Anthropic API for extraction + codegen · Docker sandbox
+(offline, memory/time capped) · FastAPI with server-sent events · Next.js +
+Tailwind · pytest.
+
 ## Status
 
 - [x] claim extraction from pdfs
 - [x] pipeline code generation
 - [x] docker sandbox runner
 - [x] verify + repair loop
-- [x] benchmark set (5 papers so far, growing to 8+)
-- [x] web ui
+- [x] benchmark set (7 papers, growing)
+- [x] web ui with live run streaming
