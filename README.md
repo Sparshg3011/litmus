@@ -21,6 +21,16 @@ A benchmark that can say no is what makes the yes believable.
 
 Work in progress — building this out over two weeks.
 
+## Demo
+
+<!-- demo.gif: 30s screen recording of the run view streaming a live reproduction.
+     record the browser at localhost:3000, click a paper -> reproduce, capture
+     the stepper + streaming log through to the green verdict, export as gif. -->
+![live reproduction](docs/demo.gif)
+
+Paste a paper, watch the agent extract the claim, write the pipeline, run it in
+the sandbox, and land (or miss) the number — streamed live.
+
 ## Why
 
 Reproducing a paper is real work: read the method, implement it faithfully,
