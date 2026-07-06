@@ -79,24 +79,27 @@ papers:
         multilayer network; try a few hidden-layer sizes and report the best.
 
   - id: parkinsons
-    title: Exploiting nonlinear recurrence and fractal scaling properties for voice disorder detection
-    authors: Little, McSharry, Roberts, Costello, Moroz (2007)
-    pdf_url: https://arxiv.org/pdf/0707.0086
-    pdf_sha256: 0c5694b36cf526743a1ad8f682a4b34b5ba4aa74991af70fa19c9239b4b0b787
+    title: Suitability of dysphonia measurements for telemonitoring of Parkinson's disease
+    authors: Little, McSharry, Hunter, Spielman, Ramig (2009)
+    pdf_url: https://publications.aston.ac.uk/id/eprint/18328/1/Suitability_of_dysphonia_measurements.pdf
+    pdf_sha256: 62871975e75d60a08913e1d31f03a5293012e599064c7ff73352d6bdbb21f520
     datasets:
       - url: https://archive.ics.uci.edu/ml/machine-learning-databases/parkinsons/parkinsons.data
         file: parkinsons.data
         sha256: a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5
     claim:
-      method: quadratic discriminant analysis on selected dysphonia measures, bootstrap
+      method: kernel SVM on the four best dysphonia measures (HNR, RPDE, DFA, PPE)
       metric: overall correct classification (%)
-      value: 91.8
-      tolerance: 3.0
+      value: 91.4
+      tolerance: 4.5
       protocol: >
-        UCI parkinsons set (195 sustained-vowel recordings, status column is the
-        label: 1 = Parkinson's). paper does exhaustive pairwise selection of the
-        nonlinear dysphonia measures + QDA with bootstrap resampling. abstract
-        quotes "overall correct classification performance of 91.8 +/- 2.0%".
+        this is the paper the UCI parkinsons set comes from (195 recordings from
+        31 subjects, ~6 phonations each; status column is the label, 147 PD /
+        48 healthy = 75.4% null rate, matching the paper). drop the name column.
+        the headline is a gaussian-kernel SVM on the best feature subset
+        {HNR, RPDE, DFA, PPE}, all public columns, with record-level bootstrap
+        resampling (50 replicates) — the paper's own optimistic scheme, which
+        does not hold whole subjects out. target 91.4% (paper: 91.4 +/- 4.4%).
 
   - id: bank-marketing-2011
     title: Using data mining for bank direct marketing, an application of the CRISP-DM methodology
