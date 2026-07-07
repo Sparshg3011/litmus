@@ -1,5 +1,21 @@
 export const API = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
 
+// in static mode (the deployed demo) the frontend reads baked json snapshots
+// instead of a live backend, and the run view replays a recorded run
+export const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
+
+export async function loadJSON<T>(apiPath: string, staticPath: string): Promise<T | null> {
+  const url = STATIC ? staticPath : `${API}${apiPath}`;
+  try {
+    const r = await fetch(url);
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export type RunEvent = Record<string, unknown> & { stage: string };
+
 export type Claim = {
   method: string;
   metric: string;
