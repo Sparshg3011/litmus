@@ -1,0 +1,92 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "bank-marketing",
+      "dataset": "bank telemarketing data (2008-2013, 52944 records)",
+      "method": "Neural Network (NN), rolling windows evaluation on test data",
+      "metric": "AUC",
+      "value": 0.8,
+      "tolerance": 0.0,
+      "evidence": "The NN presented the best results (AUC=0.8 and ALIFT=0.7), allowing to reach 79% of the subscribers by selecting the half better classified clients.",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 127
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": null,
+    "verdict": "not_reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "generating",
+    "attempt": 2
+  },
+  {
+    "stage": "running",
+    "attempt": 2,
+    "lines": 121
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 2,
+    "exit_code": 1,
+    "recovered": null,
+    "verdict": "error",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "generating",
+    "attempt": 3
+  },
+  {
+    "stage": "running",
+    "attempt": 3,
+    "lines": 133
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 3,
+    "exit_code": 1,
+    "recovered": null,
+    "verdict": "error",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "generating",
+    "attempt": 4
+  },
+  {
+    "stage": "running",
+    "attempt": 4,
+    "lines": 140
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 4,
+    "exit_code": 0,
+    "recovered": 0.7510010533581342,
+    "verdict": "not_reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "not_reproduced",
+    "claimed": 0.794,
+    "tolerance": 0.03
+  }
+]

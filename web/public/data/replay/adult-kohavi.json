@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "adult-kohavi",
+      "dataset": "adult",
+      "method": "NBTree (decision-tree with Naive-Bayes leaves), evaluated on train=30,162/test=15,060 split with unknowns removed",
+      "metric": "classification accuracy (%)",
+      "value": 85.9,
+      "tolerance": 0.0,
+      "evidence": "Error Accuracy reported as follows, after removal of unknowns from train/test sets): C4.5: 84.46+-0.30, Naive-Bayes: 83.88+-0.30, NBTree: 85.90+-0.28 (dataset documentation, matching Table 1 adult split of 30,162 train / 15,060 test used in the paper)",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 69
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": 86.10889774236388,
+    "verdict": "reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "reproduced",
+    "claimed": 85.9,
+    "tolerance": 1.0
+  }
+]

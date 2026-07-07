@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "parkinsons",
+      "dataset": "parkinsons.data",
+      "method": "Kernel SVM with HNR, RPDE, DFA, PPE feature subset (bootstrap resampling, 50 replicates)",
+      "metric": "overall correct classification (%)",
+      "value": 91.4,
+      "tolerance": 0.0,
+      "evidence": "an exhaustive search of all possible combinations of these measures finds four that in combination lead to overall correct classification performance of 91.4%, using a kernel support vector machine.",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 105
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": 84.8790732837201,
+    "verdict": "not_reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "generating",
+    "attempt": 2
+  },
+  {
+    "stage": "running",
+    "attempt": 2,
+    "lines": 113
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 2,
+    "exit_code": 0,
+    "recovered": 93.38461538461537,
+    "verdict": "reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "reproduced",
+    "claimed": 91.4,
+    "tolerance": 4.5
+  }
+]

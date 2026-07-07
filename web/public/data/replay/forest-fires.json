@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "forest-fires",
+      "dataset": "forestfires.csv",
+      "method": "SVM with M feature selection setup (temperature, relative humidity, rain, wind), 30x10-fold cross-validation",
+      "metric": "MAD",
+      "value": 12.71,
+      "tolerance": 0.0,
+      "evidence": "SVM 13.07\u00b1 (64.7\u00b1 ) 13.13\u00b1 (64.7\u00b1 ) 12.86\u00b1 (64.7\u00b1 ) 12.71\u00b1 (64.7\u00b1 )",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 100
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": 12.74633262727991,
+    "verdict": "reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "reproduced",
+    "claimed": 12.71,
+    "tolerance": 0.5
+  }
+]

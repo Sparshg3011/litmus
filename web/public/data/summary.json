@@ -1,0 +1,71 @@
+{
+  "reproduced": 7,
+  "total": 8,
+  "extraction_agreement": 8,
+  "papers": {
+    "wine-red": {
+      "verdict": "reproduced",
+      "attempts": 1,
+      "claimed": 62.4,
+      "recovered": 62.88617886178862,
+      "extraction_match": true,
+      "seconds": 34.9
+    },
+    "wine-white": {
+      "verdict": "reproduced",
+      "attempts": 1,
+      "claimed": 64.6,
+      "recovered": 64.13643034333242,
+      "extraction_match": true,
+      "seconds": 55.2
+    },
+    "forest-fires": {
+      "verdict": "reproduced",
+      "attempts": 1,
+      "claimed": 12.71,
+      "recovered": 12.74633262727991,
+      "extraction_match": true,
+      "seconds": 93.2
+    },
+    "ionosphere": {
+      "verdict": "reproduced",
+      "attempts": 2,
+      "claimed": 98.0,
+      "recovered": 96.69,
+      "extraction_match": true,
+      "seconds": 107.0
+    },
+    "parkinsons": {
+      "verdict": "reproduced",
+      "attempts": 2,
+      "claimed": 91.4,
+      "recovered": 93.38461538461537,
+      "extraction_match": true,
+      "seconds": 40.7
+    },
+    "adult-kohavi": {
+      "verdict": "reproduced",
+      "attempts": 1,
+      "claimed": 85.9,
+      "recovered": 86.10889774236388,
+      "extraction_match": true,
+      "seconds": 21.7
+    },
+    "bank-marketing-2011": {
+      "verdict": "reproduced",
+      "attempts": 1,
+      "claimed": 0.938,
+      "recovered": 0.9125817900091935,
+      "extraction_match": true,
+      "seconds": 660.2
+    },
+    "bank-marketing": {
+      "verdict": "not_reproduced",
+      "attempts": 4,
+      "claimed": 0.794,
+      "recovered": 0.7510010533581342,
+      "extraction_match": true,
+      "seconds": 260.4
+    }
+  }
+}

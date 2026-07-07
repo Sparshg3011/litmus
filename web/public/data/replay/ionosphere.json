@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "ionosphere",
+      "dataset": "ionosphere radar returns",
+      "method": "MLFN (multilayer feedforward network) tested on held-out testing set",
+      "metric": "classification accuracy (%)",
+      "value": 98.0,
+      "tolerance": 0.0,
+      "evidence": "As expected, the multilayer feedforward networks (MLFN'S) outperformed the single-layer networks, achieving 100% accuracy on the training set and up to 98% accuracy on the testing set.",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 64
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": 94.7,
+    "verdict": "not_reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "generating",
+    "attempt": 2
+  },
+  {
+    "stage": "running",
+    "attempt": 2,
+    "lines": 79
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 2,
+    "exit_code": 0,
+    "recovered": 96.69,
+    "verdict": "reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "reproduced",
+    "claimed": 98.0,
+    "tolerance": 3.0
+  }
+]

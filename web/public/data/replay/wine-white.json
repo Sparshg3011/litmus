@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "extracting"
+  },
+  {
+    "stage": "extracted",
+    "claim": {
+      "paper_id": "wine-white",
+      "dataset": "winequality-white.csv",
+      "method": "SVM regression, 20x5-fold cross-validation, tolerance T=0.5",
+      "metric": "Accuracy (%)",
+      "value": 64.6,
+      "tolerance": 0.0,
+      "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
+      "notes": ""
+    }
+  },
+  {
+    "stage": "generating",
+    "attempt": 1
+  },
+  {
+    "stage": "running",
+    "attempt": 1,
+    "lines": 62
+  },
+  {
+    "stage": "attempt_done",
+    "attempt": 1,
+    "exit_code": 0,
+    "recovered": 64.13643034333242,
+    "verdict": "reproduced",
+    "stderr_tail": ""
+  },
+  {
+    "stage": "verdict",
+    "verdict": "reproduced",
+    "claimed": 64.6,
+    "tolerance": 3.0
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "wine-red",
+    "title": "Modeling wine preferences by data mining from physicochemical properties",
+    "authors": "Cortez, Cerdeira, Almeida, Matos, Reis (2009)",
+    "claim": {
+      "method": "SVM regression, gaussian kernel",
+      "metric": "accuracy within tolerance T=0.5 (%)",
+      "value": 62.4,
+      "tolerance": 3.0,
+      "protocol": "20 runs of 5-fold cross-validation on the red wine data (1599 rows). regression predictions count as correct when within 0.5 of the true grade. the number the authors quote in their conclusions (\"the overall accuracies are 62.4% (red)\"), Table 2 row accuracy T=0.50.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-05T18:04:30+00:00",
+      "record": "wine-red-20260705T180430"
+    }
+  },
+  {
+    "id": "wine-white",
+    "title": "Modeling wine preferences by data mining from physicochemical properties",
+    "authors": "Cortez, Cerdeira, Almeida, Matos, Reis (2009)",
+    "claim": {
+      "method": "SVM regression, gaussian kernel",
+      "metric": "accuracy within tolerance T=0.5 (%)",
+      "value": 64.6,
+      "tolerance": 3.0,
+      "protocol": "20 runs of 5-fold cross-validation on the white wine data (4898 rows). regression predictions count as correct when within 0.5 of the true grade. authors' conclusions quote \"64.6% (white)\", Table 2.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-04T21:37:21+00:00",
+      "record": "wine-white-20260704T213721"
+    }
+  },
+  {
+    "id": "forest-fires",
+    "title": "A data mining approach to predict forest fires using meteorological data",
+    "authors": "Cortez, Morais (2007)",
+    "claim": {
+      "method": "SVM regression, gaussian kernel, four meteorological inputs",
+      "metric": "MAD",
+      "value": 12.71,
+      "tolerance": 0.5,
+      "protocol": "30 runs of 10-fold cross-validation. target is ln(area+1), predictions inverted back before scoring, MAD on the original hectare scale. best setup M (temp, RH, wind, rain only). paper Table 3, SVM column.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-04T21:38:54+00:00",
+      "record": "forest-fires-20260704T213854"
+    }
+  },
+  {
+    "id": "ionosphere",
+    "title": "Classification of radar returns from the ionosphere using neural networks",
+    "authors": "Sigillito, Wing, Hutton, Baker (1989)",
+    "claim": {
+      "method": "multilayer feedforward network (backprop), best hidden-layer size",
+      "metric": "test set accuracy (%)",
+      "value": 98.0,
+      "tolerance": 3.0,
+      "protocol": "single split as donated: first 200 rows train, remaining 151 test. abstract quotes \"up to 98% accuracy on the testing set\" for the best multilayer network; try a few hidden-layer sizes and report the best.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-04T21:40:41+00:00",
+      "record": "ionosphere-20260704T214041"
+    }
+  },
+  {
+    "id": "parkinsons",
+    "title": "Suitability of dysphonia measurements for telemonitoring of Parkinson's disease",
+    "authors": "Little, McSharry, Hunter, Spielman, Ramig (2009)",
+    "claim": {
+      "method": "kernel SVM on the four best dysphonia measures (HNR, RPDE, DFA, PPE)",
+      "metric": "overall correct classification (%)",
+      "value": 91.4,
+      "tolerance": 4.5,
+      "protocol": "this is the paper the UCI parkinsons set comes from (195 recordings from 31 subjects, ~6 phonations each; status column is the label, 147 PD / 48 healthy = 75.4% null rate, matching the paper). drop the name column. the headline is a gaussian-kernel SVM on the best feature subset {HNR, RPDE, DFA, PPE}, all public columns, with record-level bootstrap resampling (50 replicates) \u2014 the paper's own optimistic scheme, which does not hold whole subjects out. target 91.4% (paper: 91.4 +/- 4.4%).\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-06T21:33:24+00:00",
+      "record": "parkinsons-20260706T213324"
+    }
+  },
+  {
+    "id": "adult-kohavi",
+    "title": "Scaling up the accuracy of naive-Bayes classifiers, a decision-tree hybrid",
+    "authors": "Kohavi (1996)",
+    "claim": {
+      "method": "gradient-boosted decision tree (the modern analogue of Kohavi's NBTree)",
+      "metric": "test accuracy (%), income >50K",
+      "value": 85.9,
+      "tolerance": 1.0,
+      "protocol": "this is the paper whose author donated the UCI Adult set; the NBTree result 85.90% accuracy (= 14.10% error) is quoted verbatim in the official adult.names table, obtained \"after removal of unknowns and using the original train/test split\". load adult.data (32561 rows, no header, comma-space separated, '?' as NA) as train and adult.test (16281 rows) as test \u2014 skip adult.test's junk first line and strip the trailing '.' from its label. use the 14 features to predict income >50K, DROP fnlwgt (a census sampling weight), and drop every row containing '?', which yields exactly 30162 train / 15060 test as in the paper. one-hot or ordinal encode the 8 categorical columns, train a gradient-boosted tree, report test accuracy = 100 * correct / 15060.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-07T19:10:50+00:00",
+      "record": "adult-kohavi-20260707T191050"
+    }
+  },
+  {
+    "id": "bank-marketing-2011",
+    "title": "Using data mining for bank direct marketing, an application of the CRISP-DM methodology",
+    "authors": "Moro, Laureano, Cortez (2011)",
+    "claim": {
+      "method": "SVM (rminer), best of naive bayes / decision tree / SVM",
+      "metric": "AUC",
+      "value": 0.938,
+      "tolerance": 0.03,
+      "protocol": "bank-full.csv (45211 contacts, the public dataset UCI associates with this paper). unlike the 2014 paper this one keeps call duration as the top feature, so the headline is reproducible on public data. paper Table: best model is SVM at AUC 0.938 over 20 runs.\n"
+    },
+    "latest": {
+      "verdict": "reproduced",
+      "started": "2026-07-06T21:23:50+00:00",
+      "record": "bank-marketing-2011-20260706T212350"
+    }
+  },
+  {
+    "id": "bank-marketing",
+    "title": "A data-driven approach to predict the success of bank telemarketing",
+    "authors": "Moro, Cortez, Rita (2014)",
+    "claim": {
+      "method": "neural network classifier, best of LR/DT/SVM/NN",
+      "metric": "AUC",
+      "value": 0.794,
+      "tolerance": 0.03,
+      "protocol": "paper Table 5: rolling-window evaluation on post-July-2012 contacts. the public dataset ends nov 2010, so we approximate with a temporal holdout (last 20% of rows, data is date-ordered) and exclude the current-call duration column, as the paper itself prescribes for realistic pre-call prediction.\n"
+    },
+    "latest": {
+      "verdict": "not_reproduced",
+      "started": "2026-07-04T21:45:01+00:00",
+      "record": "bank-marketing-20260704T214501"
+    }
+  }
+]

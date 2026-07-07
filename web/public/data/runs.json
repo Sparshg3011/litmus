@@ -1,0 +1,384 @@
+[
+  {
+    "paper_id": "adult-kohavi",
+    "extracted": {
+      "paper_id": "adult-kohavi",
+      "dataset": "adult",
+      "method": "NBTree (decision-tree with Naive-Bayes leaves), evaluated on train=30,162/test=15,060 split with unknowns removed",
+      "metric": "classification accuracy (%)",
+      "value": 85.9,
+      "tolerance": 0.0,
+      "evidence": "Error Accuracy reported as follows, after removal of unknowns from train/test sets): C4.5: 84.46+-0.30, Naive-Bayes: 83.88+-0.30, NBTree: 85.90+-0.28 (dataset documentation, matching Table 1 adult split of 30,162 train / 15,060 test used in the paper)",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 85.9,
+    "tolerance": 1.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 86.10889774236388,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-2d3ea9c8"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-07T19:10:50+00:00",
+    "seconds": 21.7,
+    "record": "adult-kohavi-20260707T191050"
+  },
+  {
+    "paper_id": "parkinsons",
+    "extracted": {
+      "paper_id": "parkinsons",
+      "dataset": "parkinsons.data",
+      "method": "Kernel SVM with HNR, RPDE, DFA, PPE feature subset (bootstrap resampling, 50 replicates)",
+      "metric": "overall correct classification (%)",
+      "value": 91.4,
+      "tolerance": 0.0,
+      "evidence": "an exhaustive search of all possible combinations of these measures finds four that in combination lead to overall correct classification performance of 91.4%, using a kernel support vector machine.",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 91.4,
+    "tolerance": 4.5,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 84.8790732837201,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-a4f101c9"
+      },
+      {
+        "n": 2,
+        "exit_code": 0,
+        "recovered": 93.38461538461537,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-02e104a8"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-06T21:33:24+00:00",
+    "seconds": 40.7,
+    "record": "parkinsons-20260706T213324"
+  },
+  {
+    "paper_id": "bank-marketing-2011",
+    "extracted": {
+      "paper_id": "bank-marketing-2011",
+      "dataset": "bank-full.csv",
+      "method": "SVM (Gaussian kernel), holdout 2/3 train - 1/3 test, 20 runs, 3rd CRISP-DM iteration",
+      "metric": "AUC",
+      "value": 0.938,
+      "tolerance": 0.0,
+      "evidence": "AUC (Area Under the ROC Curve) ... 0.938",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 0.938,
+    "tolerance": 0.03,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 0.9125817900091935,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-7dc91273"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-06T21:23:50+00:00",
+    "seconds": 660.2,
+    "record": "bank-marketing-2011-20260706T212350"
+  },
+  {
+    "paper_id": "wine-red",
+    "extracted": {
+      "paper_id": "wine-red",
+      "dataset": "winequality-red.csv (red wine)",
+      "method": "SVM regression, 20 runs of 5-fold cross-validation, tolerance T=0.5",
+      "metric": "Accuracy (T=0.5)",
+      "value": 62.4,
+      "tolerance": 0.0,
+      "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 62.4,
+    "tolerance": 3.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 62.88617886178862,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-e8dbf9ad"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-05T18:04:30+00:00",
+    "seconds": 34.9,
+    "record": "wine-red-20260705T180430"
+  },
+  {
+    "paper_id": "bank-marketing",
+    "extracted": {
+      "paper_id": "bank-marketing",
+      "dataset": "bank telemarketing data (2008-2013, 52944 records)",
+      "method": "Neural Network (NN), rolling windows evaluation on test data",
+      "metric": "AUC",
+      "value": 0.8,
+      "tolerance": 0.0,
+      "evidence": "The NN presented the best results (AUC=0.8 and ALIFT=0.7), allowing to reach 79% of the subscribers by selecting the half better classified clients.",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 0.794,
+    "tolerance": 0.03,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": null,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-33248054"
+      },
+      {
+        "n": 2,
+        "exit_code": 1,
+        "recovered": null,
+        "verdict": "error",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-fcd4568e"
+      },
+      {
+        "n": 3,
+        "exit_code": 1,
+        "recovered": null,
+        "verdict": "error",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-b615bab4"
+      },
+      {
+        "n": 4,
+        "exit_code": 0,
+        "recovered": 0.7510010533581342,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-e031db50"
+      }
+    ],
+    "verdict": "not_reproduced",
+    "started": "2026-07-04T21:45:01+00:00",
+    "seconds": 260.4,
+    "record": "bank-marketing-20260704T214501"
+  },
+  {
+    "paper_id": "ionosphere",
+    "extracted": {
+      "paper_id": "ionosphere",
+      "dataset": "ionosphere radar returns",
+      "method": "MLFN (multilayer feedforward network) tested on held-out testing set",
+      "metric": "classification accuracy (%)",
+      "value": 98.0,
+      "tolerance": 0.0,
+      "evidence": "As expected, the multilayer feedforward networks (MLFN'S) outperformed the single-layer networks, achieving 100% accuracy on the training set and up to 98% accuracy on the testing set.",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 98.0,
+    "tolerance": 3.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 94.7,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-f1669701"
+      },
+      {
+        "n": 2,
+        "exit_code": 0,
+        "recovered": 96.69,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-86c1606c"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-04T21:40:41+00:00",
+    "seconds": 107.0,
+    "record": "ionosphere-20260704T214041"
+  },
+  {
+    "paper_id": "forest-fires",
+    "extracted": {
+      "paper_id": "forest-fires",
+      "dataset": "forestfires.csv",
+      "method": "SVM with M feature selection setup (temperature, relative humidity, rain, wind), 30x10-fold cross-validation",
+      "metric": "MAD",
+      "value": 12.71,
+      "tolerance": 0.0,
+      "evidence": "SVM 13.07\u00b1 (64.7\u00b1 ) 13.13\u00b1 (64.7\u00b1 ) 12.86\u00b1 (64.7\u00b1 ) 12.71\u00b1 (64.7\u00b1 )",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 12.71,
+    "tolerance": 0.5,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 12.74633262727991,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-10cd5168"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-04T21:38:54+00:00",
+    "seconds": 93.2,
+    "record": "forest-fires-20260704T213854"
+  },
+  {
+    "paper_id": "wine-white",
+    "extracted": {
+      "paper_id": "wine-white",
+      "dataset": "winequality-white.csv",
+      "method": "SVM regression, 20x5-fold cross-validation, tolerance T=0.5",
+      "metric": "Accuracy (%)",
+      "value": 64.6,
+      "tolerance": 0.0,
+      "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 64.6,
+    "tolerance": 3.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 64.13643034333242,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-a6ddcc47"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-04T21:37:21+00:00",
+    "seconds": 55.2,
+    "record": "wine-white-20260704T213721"
+  },
+  {
+    "paper_id": "wine-red",
+    "extracted": {
+      "paper_id": "wine-red",
+      "dataset": "Red wine (winequality-red.csv)",
+      "method": "SVM with sensitivity-based variable selection, 20x5-fold cross-validation",
+      "metric": "Accuracy (T=0.5)",
+      "value": 62.4,
+      "tolerance": 0.0,
+      "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 62.4,
+    "tolerance": 3.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 1,
+        "recovered": null,
+        "verdict": "error",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-d651e101"
+      },
+      {
+        "n": 2,
+        "exit_code": 0,
+        "recovered": 62.62692985893419,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-a4305f30"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-04T21:36:25+00:00",
+    "seconds": 141.8,
+    "record": "wine-red-20260704T213625"
+  },
+  {
+    "paper_id": "bank-marketing",
+    "extracted": {
+      "paper_id": "bank-marketing",
+      "dataset": "bank telemarketing data (2008-2013, 52944 records)",
+      "method": "Neural Network (NN), rolling windows evaluation on test data",
+      "metric": "AUC",
+      "value": 0.8,
+      "tolerance": 0.0,
+      "evidence": "The NN presented the best results (AUC=0.8 and ALIFT=0.7), allowing to reach 79% of the subscribers by selecting the half better classified clients.",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 0.794,
+    "tolerance": 0.03,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 0.7305433872363005,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-ea5d21cb"
+      },
+      {
+        "n": 2,
+        "exit_code": 0,
+        "recovered": 0.7226912053683707,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-0dbc76b9"
+      },
+      {
+        "n": 3,
+        "exit_code": 0,
+        "recovered": 0.7329422120760702,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-e74c9ce9"
+      },
+      {
+        "n": 4,
+        "exit_code": 0,
+        "recovered": 0.7323875962170515,
+        "verdict": "not_reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-f39a26e0"
+      }
+    ],
+    "verdict": "not_reproduced",
+    "started": "2026-07-03T20:46:01+00:00",
+    "seconds": 367.4,
+    "record": "bank-marketing-20260703T204601"
+  },
+  {
+    "paper_id": "wine-red",
+    "extracted": {
+      "paper_id": "wine-red",
+      "dataset": "winequality-red.csv (Red wine)",
+      "method": "SVM regression model, 20 runs of 5-fold cross-validation, tolerance T=0.5",
+      "metric": "Accuracy (%)",
+      "value": 62.4,
+      "tolerance": 0.0,
+      "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
+      "notes": ""
+    },
+    "extraction_match": true,
+    "target_value": 62.4,
+    "tolerance": 3.0,
+    "attempts": [
+      {
+        "n": 1,
+        "exit_code": 0,
+        "recovered": 65.26,
+        "verdict": "reproduced",
+        "run_dir": "/Users/sparshgupta/Desktop/USC/Projects/8 Projects Portfolio/paper-reproduction-agent/results/runs/repro-228db54f"
+      }
+    ],
+    "verdict": "reproduced",
+    "started": "2026-07-03T20:39:39+00:00",
+    "seconds": 31.2,
+    "record": "wine-red-20260703T203939"
+  }
+]
