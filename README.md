@@ -4,8 +4,8 @@ An agent that reads an ML paper (PDF), extracts the claimed result, writes the
 analysis pipeline itself, runs it in a sandbox, and checks whether the number
 actually reproduces.
 
-**Recovers the reported result on 6/7 benchmark papers within tolerance.**
-Claim extraction matched the hand-curated ground truth on 7/7.
+**Recovers the reported result on 7/8 benchmark papers within tolerance.**
+Claim extraction matched the hand-curated ground truth on 8/8.
 
 | paper | claimed | recovered | verdict |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Claim extraction matched the hand-curated ground truth on 7/7.
 | forest fires (Cortez 2007) | 12.71 MAD | 12.75 | reproduced |
 | ionosphere (Sigillito 1989) | 98.0% acc | 96.7% | reproduced |
 | parkinsons voice (Little 2009) | 91.4% acc | 93.4% | reproduced |
+| adult / census income (Kohavi 1996) | 85.9% acc | 86.1% | reproduced |
 | bank marketing (Moro 2011) | 0.938 AUC | 0.913 | reproduced |
 | bank marketing (Moro 2014) | 0.794 AUC | 0.751 | not reproduced |
 
