@@ -106,6 +106,8 @@ papers:
     authors: Kohavi (1996)
     pdf_url: https://cdn.aaai.org/KDD/1996/KDD96-033.pdf
     pdf_sha256: e394cb8467c4633af830639af86fa0d7aec80b90fe43b1148031f65f847fe755
+    dataset_doc_url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.names
+    dataset_doc_sha256: c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a
     datasets:
       - url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
         file: adult.data
@@ -115,21 +117,21 @@ papers:
         sha256: a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05
     claim:
       method: gradient-boosted decision tree (the modern analogue of Kohavi's NBTree)
-      metric: test error rate (%), income >50K
-      value: 14.1
+      metric: test accuracy (%), income >50K
+      value: 85.9
       tolerance: 1.0
       protocol: >
-        this is the paper whose author donated the UCI Adult set; the 14.10%
-        NBTree error (= 85.90% accuracy) is quoted verbatim in the official
-        adult.names table, obtained "after removal of unknowns and using the
-        original train/test split". load adult.data (32561 rows, no header,
-        comma-space separated, '?' as NA) as train and adult.test (16281 rows)
-        as test — skip adult.test's junk first line and strip the trailing '.'
-        from its label. use the 14 features to predict income >50K, DROP fnlwgt
-        (a census sampling weight), and drop every row containing '?', which
-        yields exactly 30162 train / 15060 test as in the paper. one-hot or
-        ordinal encode the 8 categorical columns, train a gradient-boosted tree,
-        report test error = 100 * misclassified / 15060.
+        this is the paper whose author donated the UCI Adult set; the NBTree
+        result 85.90% accuracy (= 14.10% error) is quoted verbatim in the
+        official adult.names table, obtained "after removal of unknowns and
+        using the original train/test split". load adult.data (32561 rows, no
+        header, comma-space separated, '?' as NA) as train and adult.test
+        (16281 rows) as test — skip adult.test's junk first line and strip the
+        trailing '.' from its label. use the 14 features to predict income >50K,
+        DROP fnlwgt (a census sampling weight), and drop every row containing
+        '?', which yields exactly 30162 train / 15060 test as in the paper.
+        one-hot or ordinal encode the 8 categorical columns, train a
+        gradient-boosted tree, report test accuracy = 100 * correct / 15060.
 
   - id: bank-marketing-2011
     title: Using data mining for bank direct marketing, an application of the CRISP-DM methodology
