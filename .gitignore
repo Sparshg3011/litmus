@@ -16,3 +16,4 @@ node_modules/
 
 # claude code local config
 .claude/
+.pytest_cache/
