@@ -14,7 +14,7 @@ PROMPT = """Below is the full text of a paper.
 <paper>
 {text}
 </paper>
-
+{doc_section}
 Find the paper's headline result for the dataset "{dataset}": the value of
 the primary metric for the model the authors select as best. Decide in this
 order:
@@ -23,6 +23,9 @@ order:
    values.
 2. otherwise take the primary comparison metric from the main results table
    (usually the one marked best or statistically significant).
+3. if the paper reports only cross-dataset averages and the official dataset
+   documentation above gives the number for this specific dataset and the
+   paper's own method, use that number.
 Never pick a metric variant just because its value looks more impressive.
 
 Reply with one JSON object and nothing else:
@@ -31,6 +34,15 @@ Reply with one JSON object and nothing else:
  "metric": "metric name as used in the paper",
  "value": <number>,
  "evidence": "exact sentence or table row the value comes from"}}"""
+
+DOC_SECTION = """
+The dataset ships with official documentation written by its creators, which
+may state the reported benchmark result for this dataset:
+
+<dataset_documentation>
+{doc}
+</dataset_documentation>
+"""
 
 
 def parse_claim(raw: str, paper_id: str) -> Claim:
@@ -41,7 +53,13 @@ def parse_claim(raw: str, paper_id: str) -> Claim:
 def extract_claim(paper_id: str) -> Claim:
     paper = bench.load_papers()[paper_id]
     text = pdf_to_text(config.DATA_DIR / paper_id / "paper.pdf")
-    prompt = PROMPT.format(text=text, dataset=paper["datasets"][0]["file"])
+    doc_path = config.DATA_DIR / paper_id / "dataset_doc.txt"
+    doc_section = ""
+    if doc_path.exists():
+        doc_section = DOC_SECTION.format(doc=doc_path.read_text(errors="ignore")[:6000])
+    prompt = PROMPT.format(
+        text=text, dataset=paper["datasets"][0]["file"], doc_section=doc_section
+    )
     raw = llm.complete(prompt, system=SYSTEM)
     try:
         return parse_claim(raw, paper_id)
