@@ -107,6 +107,21 @@ docker build -t repro-sandbox sandbox/
 npm --prefix web run dev                               # frontend on :3000
 ```
 
+## Live demo (static)
+
+The public demo runs with no backend. `bench.export_static` bakes the results
+into `web/public/data/` and reconstructs each run's event stream, so the site
+is fully interactive — the run view even replays a real recorded reproduction,
+streaming stage by stage — without a server, an API key, or Docker exposed.
+
+```bash
+.venv/bin/python -m bench.export_static   # refresh the baked snapshot
+# then deploy web/ to Vercel (root dir: web) — NEXT_PUBLIC_STATIC=1 is the default
+```
+
+Local `npm run dev` still talks to the live FastAPI backend and runs real
+reproductions; only the production build serves the static snapshot.
+
 ## Stack
 
 Python agent core · Anthropic API for extraction + codegen · Docker sandbox
