@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API, RunRecord } from "../lib";
+import { RunRecord, loadJSON } from "../lib";
 import { Badge } from "../components";
 
 type Detail = { code: string; stdout: string; stderr: string };
@@ -13,16 +13,15 @@ export default function Results() {
   const [detailKey, setDetailKey] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/api/runs`).then((r) => r.json()).then(setRecords);
+    loadJSON<RunRecord[]>("/api/runs", "/data/runs.json").then((r) => setRecords(r ?? []));
   }, []);
 
   const loadDetail = (record: string, n: number) => {
-    const key = `${record}:${n}`;
-    setDetailKey(key);
+    setDetailKey(`${record}:${n}`);
     setDetail(null);
-    fetch(`${API}/api/runs/${record}/attempts/${n}`)
-      .then((r) => r.json())
-      .then(setDetail);
+    loadJSON<Detail>(`/api/runs/${record}/attempts/${n}`, `/data/attempts/${record}__${n}.json`).then(
+      setDetail,
+    );
   };
 
   return (

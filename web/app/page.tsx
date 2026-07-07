@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { API, Paper, Summary } from "./lib";
+import { Paper, Summary, loadJSON } from "./lib";
 import { Badge } from "./components";
 
 export default function Bench() {
@@ -10,8 +10,8 @@ export default function Bench() {
   const [summary, setSummary] = useState<Summary | null>(null);
 
   useEffect(() => {
-    fetch(`${API}/api/papers`).then((r) => r.json()).then(setPapers);
-    fetch(`${API}/api/summary`).then((r) => (r.ok ? r.json() : null)).then(setSummary);
+    loadJSON<Paper[]>("/api/papers", "/data/papers.json").then((p) => setPapers(p ?? []));
+    loadJSON<Summary>("/api/summary", "/data/summary.json").then(setSummary);
   }, []);
 
   return (

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { API, Paper } from "../../lib";
+import { API, Paper, RunEvent, STATIC, loadJSON } from "../../lib";
 import { Badge } from "../../components";
 
 type Extracted = { metric: string; value: number; method: string; evidence?: string };
@@ -24,14 +24,66 @@ export default function RunView() {
   const log = (s: string) => setLines((prev) => [...prev, s]);
 
   useEffect(() => {
-    fetch(`${API}/api/papers`)
-      .then((r) => r.json())
-      .then((all: Paper[]) => setPaper(all.find((p) => p.id === paperId) ?? null));
+    loadJSON<Paper[]>("/api/papers", "/data/papers.json").then((all) =>
+      setPaper((all ?? []).find((p) => p.id === paperId) ?? null),
+    );
   }, [paperId]);
 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
+
+    const apply = (ev: RunEvent) => {
+      if (ev.stage === "extracting") {
+        setStage("extract");
+        log("reading the paper, extracting the claim…");
+      } else if (ev.stage === "extracted") {
+        const c = ev.claim as Extracted;
+        setClaim(c);
+        log(`claim: ${c.metric} = ${c.value}`);
+      } else if (ev.stage === "generating") {
+        setStage("generate");
+        setAttempt(ev.attempt as number);
+        log(`attempt ${ev.attempt}: writing the pipeline…`);
+      } else if (ev.stage === "running") {
+        setStage("run");
+        log(`attempt ${ev.attempt}: running ${ev.lines} lines in the sandbox…`);
+      } else if (ev.stage === "attempt_done") {
+        const got = ev.recovered != null ? (ev.recovered as number).toFixed(3) : "nothing";
+        log(`attempt ${ev.attempt}: exit ${ev.exit_code}, recovered ${got} → ${ev.verdict}`);
+        if (ev.recovered != null) setRecovered(ev.recovered as number);
+        const err = ev.stderr_tail as string | undefined;
+        if (err) err.trim().split("\n").slice(-3).forEach((l) => log(`  ${l}`));
+      } else if (ev.stage === "verdict") {
+        setStage("verify");
+        setVerdict(ev.verdict as string);
+        log(`official verdict: ${ev.verdict} (claimed ${ev.claimed} ± ${ev.tolerance})`);
+      } else if (ev.stage === "crashed") {
+        setVerdict("error");
+        log(`run crashed: ${ev.error}`);
+      }
+    };
+
+    // static demo: replay a recorded run on a timer so it looks live
+    if (STATIC) {
+      let timer: ReturnType<typeof setTimeout>;
+      log("replaying a recorded run…");
+      loadJSON<RunEvent[]>("", `/data/replay/${paperId}.json`).then((events) => {
+        const evs = events ?? [];
+        let i = 0;
+        const tick = () => {
+          if (i >= evs.length) return;
+          const ev = evs[i++];
+          apply(ev);
+          const pause = ev.stage === "running" ? 1400 : ev.stage === "extracting" ? 900 : 650;
+          if (i < evs.length) timer = setTimeout(tick, pause);
+        };
+        timer = setTimeout(tick, 400);
+      });
+      return () => clearTimeout(timer);
+    }
+
+    // live: drive a real reproduction over server-sent events
     let es: EventSource;
     log("starting run…");
     fetch(`${API}/api/reproduce/${paperId}`, { method: "POST" })
@@ -40,34 +92,8 @@ export default function RunView() {
         es = new EventSource(`${API}/api/stream/${run_id}`);
         es.onmessage = (m) => {
           const ev = JSON.parse(m.data);
-          if (ev.stage === "extracting") {
-            setStage("extract");
-            log("reading the paper, extracting the claim…");
-          } else if (ev.stage === "extracted") {
-            setClaim(ev.claim);
-            log(`claim: ${ev.claim.metric} = ${ev.claim.value}`);
-          } else if (ev.stage === "generating") {
-            setStage("generate");
-            setAttempt(ev.attempt);
-            log(`attempt ${ev.attempt}: writing the pipeline…`);
-          } else if (ev.stage === "running") {
-            setStage("run");
-            log(`attempt ${ev.attempt}: running ${ev.lines} lines in the sandbox…`);
-          } else if (ev.stage === "attempt_done") {
-            const got = ev.recovered != null ? ev.recovered.toFixed(3) : "nothing";
-            log(`attempt ${ev.attempt}: exit ${ev.exit_code}, recovered ${got} → ${ev.verdict}`);
-            if (ev.recovered != null) setRecovered(ev.recovered);
-            if (ev.stderr_tail) ev.stderr_tail.trim().split("\n").slice(-3).forEach((l: string) => log(`  ${l}`));
-          } else if (ev.stage === "verdict") {
-            setStage("verify");
-            setVerdict(ev.verdict);
-            log(`official verdict: ${ev.verdict} (claimed ${ev.claimed} ± ${ev.tolerance})`);
-          } else if (ev.stage === "crashed") {
-            setVerdict("error");
-            log(`run crashed: ${ev.error}`);
-          } else if (ev.stage === "done") {
-            es.close();
-          }
+          if (ev.stage === "done") es.close();
+          else apply(ev);
         };
         es.onerror = () => es.close();
       });
