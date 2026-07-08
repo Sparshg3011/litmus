@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ADHOC, API } from "../lib";
 import { RunDisplay, useRun } from "../runview";
 
@@ -8,28 +8,53 @@ export default function Byo() {
   const [pdf, setPdf] = useState<File | null>(null);
   const [dataset, setDataset] = useState<File | null>(null);
   const [running, setRunning] = useState(false);
+  const [error, setError] = useState("");
   const run = useRun();
+  const esRef = useRef<EventSource | null>(null);
+
+  // close the stream if the user navigates away mid-run
+  useEffect(() => () => esRef.current?.close(), []);
 
   const submit = async () => {
     if (!pdf || !dataset || running) return;
+    setError("");
+    run.reset();
     setRunning(true);
     run.log("uploading paper + dataset…");
     const fd = new FormData();
     fd.append("pdf", pdf);
     fd.append("dataset", dataset);
-    const res = await fetch(`${API}/api/reproduce_adhoc`, { method: "POST", body: fd });
-    if (!res.ok) {
-      run.log("upload rejected — the paper must be a .pdf");
-      return;
+    try {
+      const res = await fetch(`${API}/api/reproduce_adhoc`, { method: "POST", body: fd });
+      if (!res.ok) {
+        const detail = res.status === 413 ? "file too large" : "the paper must be a .pdf";
+        setError(`upload rejected — ${detail}`);
+        setRunning(false);
+        return;
+      }
+      const { run_id } = await res.json();
+      const es = new EventSource(`${API}/api/stream/${run_id}`);
+      esRef.current = es;
+      es.onmessage = (m) => {
+        const ev = JSON.parse(m.data);
+        if (ev.stage === "done") es.close();
+        else run.apply(ev);
+      };
+      es.onerror = () => {
+        es.close();
+        if (!run.verdict) run.apply({ stage: "crashed", error: "connection lost" });
+      };
+    } catch {
+      setError("could not reach the backend");
+      setRunning(false);
     }
-    const { run_id } = await res.json();
-    const es = new EventSource(`${API}/api/stream/${run_id}`);
-    es.onmessage = (m) => {
-      const ev = JSON.parse(m.data);
-      if (ev.stage === "done") es.close();
-      else run.apply(ev);
-    };
-    es.onerror = () => es.close();
+  };
+
+  const startOver = () => {
+    esRef.current?.close();
+    run.reset();
+    setRunning(false);
+    setError("");
   };
 
   const field =
@@ -83,6 +108,7 @@ npm --prefix web run dev   # then open the "your paper" tab`}
               className={field}
             />
           </label>
+          {error && <p className="text-sm text-rose-600">{error}</p>}
           <button
             onClick={submit}
             disabled={!pdf || !dataset}
@@ -92,7 +118,17 @@ npm --prefix web run dev   # then open the "your paper" tab`}
           </button>
         </div>
       ) : (
-        <RunDisplay title={pdf?.name ?? "your paper"} run={run} />
+        <div className="space-y-4">
+          <RunDisplay title={pdf?.name ?? "your paper"} run={run} />
+          {run.verdict && (
+            <button
+              onClick={startOver}
+              className="text-sm text-indigo-600 transition-colors hover:text-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+            >
+              ← reproduce another paper
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

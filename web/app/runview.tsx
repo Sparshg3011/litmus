@@ -20,6 +20,17 @@ export function useRun() {
 
   const log = (s: string) => setLines((p) => [...p, s]);
 
+  const reset = () => {
+    setClaim(null);
+    setLines([]);
+    setStage("extract");
+    setAttempt(0);
+    setRecovered(null);
+    setVerdict(null);
+    setClaimed(null);
+    setVerified(true);
+  };
+
   const apply = (ev: RunEvent) => {
     if (ev.stage === "extracting") {
       setStage("extract");
@@ -54,7 +65,7 @@ export function useRun() {
     }
   };
 
-  return { claim, lines, stage, attempt, recovered, verdict, claimed, verified, log, apply };
+  return { claim, lines, stage, attempt, recovered, verdict, claimed, verified, log, apply, reset };
 }
 
 export function RunDisplay({
