@@ -1,9 +1,10 @@
 import json
 import os
+import shutil
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
@@ -25,11 +26,16 @@ app.add_middleware(
 
 
 def latest_verdicts():
+    # newest record per paper; sorted() means later timestamps win. skip any
+    # legacy/pre-schema record missing the fields we read, the same way runs()
+    # and the summary loader do, so one stray file can't 500 the endpoint.
     latest = {}
     rec_dir = config.RESULTS_DIR / "records"
     if rec_dir.exists():
         for f in sorted(rec_dir.glob("*.json")):
             data = json.loads(f.read_text())
+            if not {"paper_id", "verdict", "started"} <= data.keys():
+                continue
             latest[data["paper_id"]] = {
                 "verdict": data["verdict"],
                 "started": data["started"],
@@ -112,17 +118,47 @@ def start_run(paper_id: str):
     return {"run_id": manager.start(paper_id)}
 
 
+async def _save_capped(upload: UploadFile, dest: Path, limit: int):
+    # stream to disk so a large upload can't be read whole into memory
+    size = 0
+    with dest.open("wb") as out:
+        while chunk := await upload.read(1 << 20):
+            size += len(chunk)
+            if size > limit:
+                raise HTTPException(413, f"upload exceeds {limit // (1 << 20)} MiB")
+            out.write(chunk)
+
+
 @app.post("/api/reproduce_adhoc")
-async def start_adhoc_run(pdf: UploadFile = File(...), dataset: UploadFile = File(...)):
+async def start_adhoc_run(
+    pdf: UploadFile = File(...),
+    dataset: UploadFile = File(...),
+    x_adhoc_token: str = Header(""),
+):
+    if config.ADHOC_TOKEN and x_adhoc_token != config.ADHOC_TOKEN:
+        raise HTTPException(401, "invalid or missing adhoc token")
     if not (pdf.filename or "").lower().endswith(".pdf"):
         raise HTTPException(400, "paper must be a .pdf")
+    if manager.active() >= config.MAX_LIVE_RUNS:
+        raise HTTPException(429, "too many runs in progress, try again shortly")
+
     work = config.RESULTS_DIR / "uploads" / uuid.uuid4().hex[:12]
     work.mkdir(parents=True, exist_ok=True)
+    limit = config.MAX_UPLOAD_MB * 1024 * 1024
     pdf_path = work / "paper.pdf"
-    ds_path = work / (Path(dataset.filename or "dataset.csv").name)
-    pdf_path.write_bytes(await pdf.read())
-    ds_path.write_bytes(await dataset.read())
-    return {"run_id": manager.start_adhoc(str(pdf_path), str(ds_path))}
+    ds_path = work / Path(dataset.filename or "dataset.csv").name
+    try:
+        await _save_capped(pdf, pdf_path, limit)
+        await _save_capped(dataset, ds_path, limit)
+    except HTTPException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+
+    run_id = manager.start_adhoc(
+        str(pdf_path), str(ds_path),
+        cleanup=lambda: shutil.rmtree(work, ignore_errors=True),
+    )
+    return {"run_id": run_id}
 
 
 @app.get("/api/stream/{run_id}")
