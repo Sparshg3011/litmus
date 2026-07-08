@@ -1,0 +1,11 @@
+web/
+data/
+results/
+docs/
+tests/
+.venv/
+node_modules/
+.git/
+.env
+**/__pycache__/
+*.pyc

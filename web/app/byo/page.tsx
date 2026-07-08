@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { API, STATIC } from "../lib";
+import { ADHOC, API } from "../lib";
 import { RunDisplay, useRun } from "../runview";
 
 export default function Byo() {
@@ -48,12 +48,13 @@ export default function Byo() {
         </p>
       </div>
 
-      {STATIC ? (
+      {!ADHOC ? (
         <div className="rounded-xl border border-zinc-200 bg-white p-5 text-sm text-zinc-600">
-          <p className="text-zinc-900">This runs locally only.</p>
+          <p className="text-zinc-900">No backend is connected here.</p>
           <p className="mt-2">
-            The live demo is a static site with no backend, so it cannot execute arbitrary uploaded
-            code. To try your own paper, clone the repo and run it locally:
+            This build has no reproduction backend configured, so it cannot run uploads. Point it at
+            a deployed backend by setting <code className="text-zinc-900">NEXT_PUBLIC_API_BASE</code>,
+            or run it locally:
           </p>
           <pre className="mt-3 overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs leading-6 text-zinc-600">
 {`python -m uvicorn api.main:app --port 8000

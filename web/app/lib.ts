@@ -4,6 +4,10 @@ export const API = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
 // instead of a live backend, and the run view replays a recorded run
 export const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
 
+// the "bring your own paper" explorer needs a live backend — available in dev,
+// or in the static build when a deployed backend url is configured
+export const ADHOC = !STATIC || (process.env.NEXT_PUBLIC_API_BASE ?? "") !== "";
+
 export async function loadJSON<T>(apiPath: string, staticPath: string): Promise<T | null> {
   const url = STATIC ? staticPath : `${API}${apiPath}`;
   try {

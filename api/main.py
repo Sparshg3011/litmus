@@ -1,4 +1,5 @@
 import json
+import os
 import uuid
 from pathlib import Path
 
@@ -11,9 +12,13 @@ from agent import config
 from api.manager import manager
 
 app = FastAPI(title="Litmus")
+
+# localhost for dev, plus any deployed frontend origins from CORS_ORIGINS
+origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+origins += [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
