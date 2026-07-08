@@ -3,7 +3,6 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-import bench
 from agent import config
 from api import main as api
 from bench.summary import rebuild
@@ -39,15 +38,14 @@ def build_replay(record: dict) -> list:
 
 def export():
     rebuild()  # refresh results/summary.json from the latest records
-    papers = bench.load_papers()
     for sub in ("attempts", "replay"):
         (WEB_DATA / sub).mkdir(parents=True, exist_ok=True)
 
     (WEB_DATA / "papers.json").write_text(json.dumps(api.papers(), indent=2))
     (WEB_DATA / "summary.json").write_text(json.dumps(api.summary(), indent=2))
 
-    # only current, current-schema runs — keeps the demo's results table clean
-    runs = [r for r in api.runs() if "extraction_match" in r and r["paper_id"] in papers]
+    # api.runs() already returns the latest run per benchmark paper
+    runs = api.runs()
     (WEB_DATA / "runs.json").write_text(json.dumps(runs, indent=2))
 
     for r in runs:

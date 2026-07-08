@@ -1,11 +1,13 @@
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 import bench
 from agent import config
-from agent.codegen import generate_pipeline
-from agent.extract import extract_claim
+from agent.codegen import dataset_preview, generate, generate_pipeline
+from agent.extract import extract_adhoc, extract_claim
+from agent.pdf import pdf_to_text
 from agent.schemas import Attempt, RunRecord, Verdict
 from agent.verify import check
 from sandbox.runner import run_pipeline
@@ -94,6 +96,47 @@ def reproduce(paper_id: str, notify=None) -> RunRecord:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
     (out / f"{paper_id}-{stamp}.json").write_text(record.model_dump_json(indent=2))
     return record
+
+
+def reproduce_adhoc(pdf_path, dataset_path, notify=None):
+    """Reproduce a user-supplied paper. There is no curated ground truth, so
+    the loop chases the value the agent extracts from the paper and the result
+    is reported as unverified — 'the paper claims Y, we recovered X'."""
+    def emit(event):
+        if notify:
+            notify(event)
+
+    dataset_file = Path(dataset_path).name
+    emit({"stage": "extracting"})
+    claim = extract_adhoc(pdf_path, dataset_file)
+    print(f"extracted: {claim.metric} = {claim.value} ({claim.method})")
+    emit({"stage": "extracted", "claim": claim.model_dump()})
+
+    # no hand-verified value to check against; accept a 5% relative band
+    tol = max(0.05 * abs(claim.value), 1e-9)
+    text = pdf_to_text(pdf_path)
+    preview = dataset_preview(dataset_path)
+
+    feedback = ""
+    verdict = Verdict.ERROR
+    for n in range(1, config.MAX_ATTEMPTS + 1):
+        emit({"stage": "generating", "attempt": n})
+        code = generate(text, dataset_file, preview, claim, "", feedback)
+        emit({"stage": "running", "attempt": n, "lines": len(code.splitlines())})
+        run = run_pipeline(code, [dataset_path])
+        verdict = check(run, claim.value, tol)
+        got = (run.result or {}).get("value")
+        recovered = float(got) if isinstance(got, (int, float)) else None
+        print(f"attempt {n}: exit {run.exit_code}, recovered {recovered}, {verdict.value}")
+        emit({"stage": "attempt_done", "attempt": n, "exit_code": run.exit_code,
+              "recovered": recovered, "verdict": verdict.value,
+              "stdout_tail": run.stdout[-600:], "stderr_tail": run.stderr[-600:]})
+        if verdict == Verdict.REPRODUCED:
+            break
+        feedback = build_feedback(code, run, verdict, claim.value, tol)
+
+    emit({"stage": "verdict", "verdict": verdict.value, "claimed": claim.value,
+          "tolerance": round(tol, 4), "verified": False})
 
 
 if __name__ == "__main__":

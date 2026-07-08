@@ -1,7 +1,8 @@
 import json
+import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
@@ -9,7 +10,7 @@ import bench
 from agent import config
 from api.manager import manager
 
-app = FastAPI(title="paper-reproduction-agent")
+app = FastAPI(title="Litmus")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -57,13 +58,21 @@ def summary():
 
 @app.get("/api/runs")
 def runs():
+    # one row per paper — the latest run of each benchmark paper, newest first
     rec_dir = config.RESULTS_DIR / "records"
     if not rec_dir.exists():
         return []
-    out = []
+    papers = bench.load_papers()
+    latest = {}
     for f in rec_dir.glob("*.json"):
-        out.append({**json.loads(f.read_text()), "record": f.stem})
-    return sorted(out, key=lambda r: r["started"], reverse=True)
+        data = json.loads(f.read_text())
+        pid = data.get("paper_id")
+        if pid not in papers or "extraction_match" not in data:
+            continue
+        data["record"] = f.stem
+        if pid not in latest or data["started"] > latest[pid]["started"]:
+            latest[pid] = data
+    return sorted(latest.values(), key=lambda r: r["started"], reverse=True)
 
 
 @app.get("/api/runs/{record}/attempts/{n}")
@@ -96,6 +105,19 @@ def start_run(paper_id: str):
     if paper_id not in bench.load_papers():
         raise HTTPException(404, "unknown paper")
     return {"run_id": manager.start(paper_id)}
+
+
+@app.post("/api/reproduce_adhoc")
+async def start_adhoc_run(pdf: UploadFile = File(...), dataset: UploadFile = File(...)):
+    if not (pdf.filename or "").lower().endswith(".pdf"):
+        raise HTTPException(400, "paper must be a .pdf")
+    work = config.RESULTS_DIR / "uploads" / uuid.uuid4().hex[:12]
+    work.mkdir(parents=True, exist_ok=True)
+    pdf_path = work / "paper.pdf"
+    ds_path = work / (Path(dataset.filename or "dataset.csv").name)
+    pdf_path.write_bytes(await pdf.read())
+    ds_path.write_bytes(await dataset.read())
+    return {"run_id": manager.start_adhoc(str(pdf_path), str(ds_path))}
 
 
 @app.get("/api/stream/{run_id}")

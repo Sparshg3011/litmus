@@ -46,24 +46,31 @@ def dataset_preview(path, lines: int = 5) -> str:
         return "".join(islice(f, lines))
 
 
+def generate(paper_text, dataset_file, preview, claim, protocol="", feedback="") -> str:
+    fb = f"\n\nFeedback from the previous attempt:\n{feedback}" if feedback else ""
+    prompt = PROMPT.format(
+        text=paper_text,
+        dataset=dataset_file,
+        method=claim.method,
+        metric=claim.metric,
+        value=claim.value,
+        protocol=protocol or "(not stated — infer the exact procedure from the paper text)",
+        preview=preview,
+        feedback=fb,
+    )
+    return strip_fences(llm.complete(prompt, system=SYSTEM, max_tokens=8000))
+
+
 def generate_pipeline(paper_id: str, claim, feedback: str = "") -> str:
     # claim is what the agent extracted; the manifest only contributes the
     # curated protocol notes (dataset quirks, what counts as a fair setup)
     paper = bench.load_papers()[paper_id]
     ds = paper["datasets"][0]
     text = pdf_to_text(config.DATA_DIR / paper_id / "paper.pdf")
-    fb = f"\n\nFeedback from the previous attempt:\n{feedback}" if feedback else ""
-    prompt = PROMPT.format(
-        text=text,
-        dataset=ds["file"],
-        method=claim.method,
-        metric=claim.metric,
-        value=claim.value,
-        protocol=paper["claim"]["protocol"],
-        preview=dataset_preview(config.DATA_DIR / paper_id / ds["file"]),
-        feedback=fb,
+    return generate(
+        text, ds["file"], dataset_preview(config.DATA_DIR / paper_id / ds["file"]),
+        claim, paper["claim"]["protocol"], feedback,
     )
-    return strip_fences(llm.complete(prompt, system=SYSTEM, max_tokens=8000))
 
 
 if __name__ == "__main__":

@@ -50,22 +50,28 @@ def parse_claim(raw: str, paper_id: str) -> Claim:
     return Claim(paper_id=paper_id, **json.loads(cleaned))
 
 
-def extract_claim(paper_id: str) -> Claim:
-    paper = bench.load_papers()[paper_id]
-    text = pdf_to_text(config.DATA_DIR / paper_id / "paper.pdf")
-    doc_path = config.DATA_DIR / paper_id / "dataset_doc.txt"
-    doc_section = ""
-    if doc_path.exists():
-        doc_section = DOC_SECTION.format(doc=doc_path.read_text(errors="ignore")[:6000])
-    prompt = PROMPT.format(
-        text=text, dataset=paper["datasets"][0]["file"], doc_section=doc_section
-    )
+def _run_extraction(text: str, dataset_file: str, paper_id: str, doc_text: str = "") -> Claim:
+    doc_section = DOC_SECTION.format(doc=doc_text[:6000]) if doc_text else ""
+    prompt = PROMPT.format(text=text, dataset=dataset_file, doc_section=doc_section)
     raw = llm.complete(prompt, system=SYSTEM)
     try:
         return parse_claim(raw, paper_id)
     except (json.JSONDecodeError, ValueError):
         retry = prompt + "\n\nYour previous reply was not valid JSON. JSON only."
         return parse_claim(llm.complete(retry, system=SYSTEM), paper_id)
+
+
+def extract_claim(paper_id: str) -> Claim:
+    paper = bench.load_papers()[paper_id]
+    text = pdf_to_text(config.DATA_DIR / paper_id / "paper.pdf")
+    doc_path = config.DATA_DIR / paper_id / "dataset_doc.txt"
+    doc_text = doc_path.read_text(errors="ignore") if doc_path.exists() else ""
+    return _run_extraction(text, paper["datasets"][0]["file"], paper_id, doc_text)
+
+
+def extract_adhoc(pdf_path, dataset_file: str) -> Claim:
+    """Extract a claim from a user-supplied paper with no manifest entry."""
+    return _run_extraction(pdf_to_text(pdf_path), dataset_file, "adhoc")
 
 
 if __name__ == "__main__":
