@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { RunRecord, loadJSON } from "../lib";
 import { Badge } from "../components";
 
@@ -45,9 +45,8 @@ export default function Results() {
                 const last = r.attempts[r.attempts.length - 1];
                 const isOpen = open === r.record;
                 return (
-                  <>
+                  <Fragment key={r.record}>
                     <tr
-                      key={r.record}
                       onClick={() => setOpen(isOpen ? null : r.record)}
                       className={`cursor-pointer border-t border-zinc-200 transition-colors hover:bg-zinc-50 ${
                         isOpen ? "bg-zinc-50" : ""
@@ -63,7 +62,7 @@ export default function Results() {
                       <td className="px-4 py-3 text-zinc-500">{r.started.slice(0, 16)}</td>
                     </tr>
                     {isOpen && (
-                      <tr key={`${r.record}-detail`} className="border-t border-zinc-200 bg-zinc-50">
+                      <tr className="border-t border-zinc-200 bg-zinc-50">
                         <td colSpan={6} className="px-4 py-4">
                           <div className="mb-3 flex flex-wrap items-center gap-2">
                             {!r.extraction_match && (
@@ -98,7 +97,7 @@ export default function Results() {
                         </td>
                       </tr>
                     )}
-                  </>
+                  </Fragment>
                 );
               })}
             </tbody>
