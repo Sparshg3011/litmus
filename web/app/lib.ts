@@ -63,7 +63,14 @@ export type RunRecord = {
 };
 
 export const verdictColor: Record<string, string> = {
-  reproduced: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-  not_reproduced: "bg-red-500/15 text-red-400 border-red-500/30",
-  error: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+  reproduced: "bg-teal-50 text-teal-700 border-teal-200",
+  not_reproduced: "bg-rose-50 text-rose-700 border-rose-200",
+  error: "bg-amber-50 text-amber-700 border-amber-200",
+};
+
+// litmus strip: verdict-keyed left border on cards and the run verdict bar
+export const verdictStripe: Record<string, string> = {
+  reproduced: "border-l-teal-500",
+  not_reproduced: "border-l-rose-500",
+  error: "border-l-amber-500",
 };

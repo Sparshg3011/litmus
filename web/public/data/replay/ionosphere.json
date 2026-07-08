@@ -6,12 +6,12 @@
     "stage": "extracted",
     "claim": {
       "paper_id": "ionosphere",
-      "dataset": "ionosphere radar returns",
-      "method": "MLFN (multilayer feedforward network) tested on held-out testing set",
-      "metric": "classification accuracy (%)",
+      "dataset": "ionosphere radar returns (Goose Bay ionospheric radar data)",
+      "method": "Multilayer feedforward network (MLFN) with hidden nodes, trained with backpropagation, tested on held-out testing set",
+      "metric": "percent correct classification",
       "value": 98.0,
       "tolerance": 0.0,
-      "evidence": "As expected, the multilayer feedforward networks (MLFN'S) outperformed the single-layer networks, achieving 100% accuracy on the training set and up to 98% accuracy on the testing set.",
+      "evidence": "As expected, the multilayer feedforward networks (MLFN'S) outperformed the single-layer networks, achieving 1000/0 accuracy on the training set and up to 980/0 accuracy on the testing set.",
       "notes": ""
     }
   },
@@ -22,7 +22,7 @@
   {
     "stage": "running",
     "attempt": 1,
-    "lines": 64
+    "lines": 72
   },
   {
     "stage": "attempt_done",
@@ -30,7 +30,7 @@
     "exit_code": 0,
     "recovered": 94.7,
     "verdict": "not_reproduced",
-    "stderr_tail": ""
+    "stderr_tail": "85: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.\n  warnings.warn(\n/usr/local/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.\n  warnings.warn(\n/usr/local/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (2000) reached and the optimization hasn't converged yet.\n  warnings.warn(\n"
   },
   {
     "stage": "generating",
@@ -39,13 +39,13 @@
   {
     "stage": "running",
     "attempt": 2,
-    "lines": 79
+    "lines": 87
   },
   {
     "stage": "attempt_done",
     "attempt": 2,
     "exit_code": 0,
-    "recovered": 96.69,
+    "recovered": 97.35,
     "verdict": "reproduced",
     "stderr_tail": ""
   },

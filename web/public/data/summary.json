@@ -7,9 +7,9 @@
       "verdict": "reproduced",
       "attempts": 1,
       "claimed": 62.4,
-      "recovered": 62.88617886178862,
+      "recovered": 63.09568480300187,
       "extraction_match": true,
-      "seconds": 34.9
+      "seconds": 120.0
     },
     "wine-white": {
       "verdict": "reproduced",
@@ -31,9 +31,9 @@
       "verdict": "reproduced",
       "attempts": 2,
       "claimed": 98.0,
-      "recovered": 96.69,
+      "recovered": 97.35,
       "extraction_match": true,
-      "seconds": 107.0
+      "seconds": 79.1
     },
     "parkinsons": {
       "verdict": "reproduced",

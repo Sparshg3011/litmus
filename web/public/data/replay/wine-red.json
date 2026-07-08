@@ -6,9 +6,9 @@
     "stage": "extracted",
     "claim": {
       "paper_id": "wine-red",
-      "dataset": "winequality-red.csv (red wine)",
-      "method": "SVM regression, 20 runs of 5-fold cross-validation, tolerance T=0.5",
-      "metric": "Accuracy (T=0.5)",
+      "dataset": "winequality-red.csv",
+      "method": "SVM regression with simultaneous variable/model selection, evaluated via 20x5-fold cross-validation",
+      "metric": "Accuracy (T=0.50)",
       "value": 62.4,
       "tolerance": 0.0,
       "evidence": "When admitting only the correct classified classes (T = 0.5), the overall accuracies are 62.4% (red) and 64.6% (white).",
@@ -22,13 +22,13 @@
   {
     "stage": "running",
     "attempt": 1,
-    "lines": 106
+    "lines": 170
   },
   {
     "stage": "attempt_done",
     "attempt": 1,
     "exit_code": 0,
-    "recovered": 62.88617886178862,
+    "recovered": 63.09568480300187,
     "verdict": "reproduced",
     "stderr_tail": ""
   },

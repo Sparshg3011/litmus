@@ -12,8 +12,8 @@
     },
     "latest": {
       "verdict": "reproduced",
-      "started": "2026-07-05T18:04:30+00:00",
-      "record": "wine-red-20260705T180430"
+      "started": "2026-07-08T21:10:36+00:00",
+      "record": "wine-red-20260708T211036"
     }
   },
   {
@@ -63,8 +63,8 @@
     },
     "latest": {
       "verdict": "reproduced",
-      "started": "2026-07-04T21:40:41+00:00",
-      "record": "ionosphere-20260704T214041"
+      "started": "2026-07-08T21:32:59+00:00",
+      "record": "ionosphere-20260708T213259"
     }
   },
   {
