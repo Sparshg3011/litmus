@@ -17,6 +17,12 @@
 
 [Results](#results) · [How it works](#how-it-works) · [The hard part](#the-hard-part) · [Architecture](#architecture) · [Quick start](#quick-start) · [Deploy](#deploy)
 
+<br>
+
+<img src="docs/demo.gif" alt="Litmus bench: a paper that reproduces, a paper that correctly does not, and the scoreboard" width="860">
+
+<sub>The web viewer replaying recorded agent runs: one paper that reproduces, one that correctly does not, then the scoreboard.</sub>
+
 </div>
 
 ---
